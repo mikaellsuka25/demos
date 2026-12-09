@@ -188,7 +188,7 @@
   .medidor { display: grid; justify-items: center; width: min(100%, 400px); text-decoration: none; color: inherit; }
   .medidor svg { width: 100%; overflow: visible; }
   .arco-fundo, .arco-valor { fill: none; stroke-width: 14; stroke-linecap: round; }
-  .arco-fundo { stroke: #2C4439; }
+  .arco-fundo { stroke: rgba(255,255,255,.14); }
   .arco-valor { stroke: var(--acento); stroke-dasharray: 314.16; stroke-dashoffset: var(--resto); }
   .marcas circle { fill: #7E9289; }
   .numeros text { fill: #CBD6D0; font: 600 13px var(--texto); text-anchor: middle; }
@@ -213,7 +213,7 @@
   .polo.menos { background: #1C1C1C; }
   .polo.mais { background: #D62828; }
   .bat-corpo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; width: 100%; aspect-ratio: 280 / 150; padding: 12px; border: 8px solid #1C1C1C; border-radius: 14px; background: #FFFFFF; }
-  .bat-corpo i { background: #2BA84A; border-radius: 4px; }
+  .bat-corpo i { background: var(--bateria-carga, #2BA84A); border-radius: 4px; }
   .bat-leitura { display: grid; justify-items: center; margin-top: 1rem; line-height: 1; }
   .bat-leitura b { font-family: var(--display); font-weight: 800; font-size: 4rem; }
   .bat-leitura span { color: var(--topo-suave); margin-top: .3rem; white-space: nowrap; }
