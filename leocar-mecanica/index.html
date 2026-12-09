@@ -217,7 +217,7 @@
   .bat-corpo i { background: #2BA84A; border-radius: 4px; }
   .bat-leitura { display: grid; justify-items: center; margin-top: 1rem; line-height: 1; }
   .bat-leitura b { font-family: var(--display); font-weight: 800; font-size: 4rem; }
-  .bat-leitura span { color: var(--topo-suave); margin-top: .3rem; }
+  .bat-leitura span { color: var(--topo-suave); margin-top: .3rem; white-space: nowrap; }
   .bateria:hover .bat-leitura span { text-decoration: underline; }
   @media (prefers-reduced-motion: no-preference) {
     .bat-corpo i { animation: carrega .3s ease-out both; animation-delay: calc(.4s + var(--i) * .25s); }
@@ -296,6 +296,20 @@
     .etiqueta .estrelas { margin: .25rem 0 .35rem; }
     .etiqueta .legenda { font-size: .72rem; }
     .botao { width: 100%; }
+    /* No celular o destaque vem primeiro e compacto, para a primeira tela terminar inteira */
+    .topo .wrap > div:first-child { order: 2; }
+    .painel-area, .os-area, .medidor-area, .bateria-area { order: 1; }
+    .marca.curta span { display: inline; }
+    .os { transform: none; padding: .9rem 1rem 4.4rem; }
+    .os li:nth-child(n+4) { display: none; }
+    .os li { height: 32px; }
+    .carimbo { right: .9rem; bottom: .8rem; }
+    .carimbo b { font-size: 1.8rem; }
+    .medidor { width: min(100%, 230px); }
+    .bateria { width: min(100%, 170px) !important; }
+    .medidor-leitura b, .bat-leitura b { font-size: 2.4rem; }
+    .bat-leitura { margin-top: .5rem; }
+    .painel { padding: .8rem; }
     .os { font-size: .9rem; padding: 1.1rem 1.2rem 4.2rem; }
     .medidor { width: min(100%, 300px); }
     .medidor-leitura b, .bat-leitura b { font-size: 3rem; }
