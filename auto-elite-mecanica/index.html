@@ -385,15 +385,15 @@
           <table class="horas" id="horas">
             <tbody>
               
-              <tr data-dia="0"><td>Segunda</td><td>08h às 18h</td></tr>
+              <tr data-dia="0"><td>Segunda</td><td>8h às 18h</td></tr>
               
-              <tr data-dia="1"><td>Terça</td><td>08h às 18h</td></tr>
+              <tr data-dia="1"><td>Terça</td><td>8h às 18h</td></tr>
               
-              <tr data-dia="2"><td>Quarta</td><td>08h às 18h</td></tr>
+              <tr data-dia="2"><td>Quarta</td><td>8h às 18h</td></tr>
               
-              <tr data-dia="3"><td>Quinta</td><td>08h às 18h</td></tr>
+              <tr data-dia="3"><td>Quinta</td><td>8h às 18h</td></tr>
               
-              <tr data-dia="4"><td>Sexta</td><td>08h às 17h</td></tr>
+              <tr data-dia="4"><td>Sexta</td><td>8h às 17h</td></tr>
               
               <tr data-dia="5"><td>Sábado</td><td>Fechado</td></tr>
               
@@ -485,7 +485,7 @@
 
 <script>
 (function () {
-  var horarios = [{"abre": "08:00", "dia": "Segunda", "fecha": "18:00", "texto": "08h \u00e0s 18h"}, {"abre": "08:00", "dia": "Ter\u00e7a", "fecha": "18:00", "texto": "08h \u00e0s 18h"}, {"abre": "08:00", "dia": "Quarta", "fecha": "18:00", "texto": "08h \u00e0s 18h"}, {"abre": "08:00", "dia": "Quinta", "fecha": "18:00", "texto": "08h \u00e0s 18h"}, {"abre": "08:00", "dia": "Sexta", "fecha": "17:00", "texto": "08h \u00e0s 17h"}, {"abre": null, "dia": "S\u00e1bado", "fecha": null, "texto": "Fechado"}, {"abre": null, "dia": "Domingo", "fecha": null, "texto": "Fechado"}];
+  var horarios = [{"abre": "08:00", "dia": "Segunda", "fecha": "18:00", "texto": "8h \u00e0s 18h"}, {"abre": "08:00", "dia": "Ter\u00e7a", "fecha": "18:00", "texto": "8h \u00e0s 18h"}, {"abre": "08:00", "dia": "Quarta", "fecha": "18:00", "texto": "8h \u00e0s 18h"}, {"abre": "08:00", "dia": "Quinta", "fecha": "18:00", "texto": "8h \u00e0s 18h"}, {"abre": "08:00", "dia": "Sexta", "fecha": "17:00", "texto": "8h \u00e0s 17h"}, {"abre": null, "dia": "S\u00e1bado", "fecha": null, "texto": "Fechado"}, {"abre": null, "dia": "Domingo", "fecha": null, "texto": "Fechado"}];
   try {
     var agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
     var idx = (agora.getDay() + 6) % 7; // segunda = 0
@@ -494,7 +494,7 @@
     var h = horarios[idx], status = document.getElementById("status");
     var minutos = agora.getHours() * 60 + agora.getMinutes();
     var paraMin = function (t) { var p = t.split(":"); return +p[0] * 60 + +p[1]; };
-    var hora = function (t) { return /:00$/.test(t) ? t.replace(":00", "h") : t.replace(":", "h"); };
+    var hora = function (t) { t = t.replace(/^0(\d)/, "$1"); return /:00$/.test(t) ? t.replace(":00", "h") : t.replace(":", "h"); };
     var fim = null;
     if (h.abre && minutos >= paraMin(h.abre) && minutos < paraMin(h.fecha)) fim = h.fecha;
     if (h.abre2 && minutos >= paraMin(h.abre2) && minutos < paraMin(h.fecha2)) fim = h.fecha2;
